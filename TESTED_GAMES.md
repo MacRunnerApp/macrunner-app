@@ -1,10 +1,20 @@
 # Tested games & engines
 
-**Last updated: November 20, 2026**
+**Last updated: December 7, 2026**
 
 This page records what has actually been observed while developing MacRunner. A title in the library or launch-profile catalog is not automatically a tested game. Results apply to the configurations used for those sessions.
 
-## Current release · 1.1.5 · owner checks, November 26
+## Current release · 1.1.6 · maintainer checks, December 7
+
+Test Mac: MacBook Pro, Apple M1 Pro, macOS 27.
+
+| Game | Result | Notes |
+| --- | --- | --- |
+| Elden Ring | **30 to 41 FPS** at 3024 × 1964, no noticeable open-world stalls | Build 127 (same engine as 128 except the screen resolution list); the GPU is the limit. On the build 128 engine with High resolution (Retina) on, a second launch ran at 3024 × 1964, quit normally and took 99.5% of the translated code from the code cache. |
+| Dark Souls III | Runs; settings open without a crash with High resolution (Retina) on; **15 to 20 FPS** at 3024 × 1964 | Build 128 engine. Not fully optimized: most of the frame time is CPU-side work, and some stutters remain. The game crashes when you quit it, so closing can take minutes. |
+| Steam integration | Windows-only games install and start through MacRunner; games with a Mac version stay native | Checked on build 126 on the real Steam client with several Windows-only games. Elden Ring and Dark Souls III have not been tested through Steam yet. |
+
+## Historical · 1.1.5 · owner checks, November 26
 
 Test Mac: MacBook Pro, Apple M1 Pro, macOS 27.
 

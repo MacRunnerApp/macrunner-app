@@ -1,6 +1,14 @@
 # Release status
 
-## Current · MacRunner 1.1.5 · build 125
+## Current · MacRunner 1.1.6 · build 128
+
+[MacRunner](https://github.com/MacRunnerApp/macrunner-app/releases/tag/v1.1.6) · [Release notes and how to use](docs/RELEASE-1.1.6-EN.md). Source code for 1.1.6 is being published under the tag `v1.1.6`; this section will link to it.
+
+Optional Steam integration for Windows-only Steam games; Elden Ring HDR, a code cache that cut world stalls per session from 21 to 8 in our warm-cache test, and crash fixes; a fix for the Dark Souls III settings crash with High resolution (Retina) on. Build 128 replaces build 126, which was available for about an hour on December 7 without the 1.1.5 translator optimizations.
+
+**In development:** Heroes of Might and Magic III Remake (Ubisoft Connect, DirectX 12) already starts and runs in our development build. Graphics flickering is still being fixed, so it is not part of 1.1.6 yet.
+
+## Historical · MacRunner 1.1.5 · build 125
 
 [MacRunner](https://github.com/MacRunnerApp/macrunner-app/releases/tag/v1.1.5) · [Release notes](docs/RELEASE-1.1.5-EN.md) · [HyperBridge source v1.1.5](https://github.com/t0b1kent/hyperbridge/tree/v1.1.5) · [DX9 source v1.1.5](https://github.com/t0b1kent/dxmt/tree/v1.1.5).
 
