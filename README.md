@@ -24,13 +24,24 @@ MacRunner is built around a simple idea: **choose an app or game, add it to your
 
 **HyperBridge is MacRunner's CPU engine:** an **x86-64 / x86 → ARM64 engine for Windows software on Apple Silicon**, built on [FEX-Emu](https://github.com/FEX-Emu/FEX) with MacRunner's own patch series. Its source is public under MIT at [t0b1kent/hyperbridge](https://github.com/t0b1kent/hyperbridge). Wine provides Windows API compatibility, and Metal handles graphics through the relevant translation components. [Explore the engine, its current scope and roadmap →](HYPERBRIDGE.md)
 
-**Current release: [MacRunner 1.1.6](https://github.com/MacRunnerApp/macrunner-app/releases/tag/v1.1.6), build 128, December 7, 2026.** Apple Silicon, macOS 26.5 or later. Signed with Developer ID and notarized by Apple. [Release notes, how to use and known issues](docs/RELEASE-1.1.6-EN.md).
+**Current release: [MacRunner 1.1.7](https://github.com/MacRunnerApp/macrunner-app/releases/tag/v1.1.7), build 129, December 8, 2026.** Apple Silicon, macOS 26.5 or later. Signed with Developer ID and notarized by Apple. [Release notes and known issues](docs/RELEASE-1.1.7-EN.md).
 
-MacRunner 1.1.6 adds an optional **Steam integration**: turn on **Settings → Play Windows-only Steam games with MacRunner**, and Steam installs the Windows version of games that have no Mac version and starts them through MacRunner, while games with a Mac version stay native ([step by step](docs/RELEASE-1.1.6-EN.md#play-windows-only-games-from-your-steam-library)). For **Elden Ring** it adds HDR, a code cache that cut world stalls per session from 21 to 8 in our warm-cache test, and crash fixes. **Dark Souls III** no longer crashes when you open its settings with High resolution (Retina) on.
+MacRunner 1.1.7 fixes Windows-only games started from **Steam**, which closed right after launch, and gives them High resolution (Retina) by the same rules as the MacRunner library. The library now shows **total playtime** for each game and lets you choose **your own cover, banner and logo**. **Dark Souls III** gets a code cache: in the maintainer's tests it ran at **32 to 37 FPS** at 3024 × 1964 instead of 15 to 20. A code cache error in the 64-bit translator is fixed, and the interface is fully translated again in all 12 languages.
 
-**In development:** Heroes of Might and Magic III Remake (Ubisoft Connect, DirectX 12) already starts and runs in our development build. Graphics flickering is still being fixed, so it is not part of 1.1.6 yet.
+Previous release, [1.1.6](docs/RELEASE-1.1.6-EN.md), added an optional **Steam integration**: turn on **Settings → Play Windows-only Steam games with MacRunner**, and Steam installs the Windows version of games that have no Mac version and starts them through MacRunner, while games with a Mac version stay native ([step by step](docs/RELEASE-1.1.6-EN.md#play-windows-only-games-from-your-steam-library)). For **Elden Ring** it adds HDR, a code cache that cut world stalls per session from 21 to 8 in our warm-cache test, and crash fixes. **Dark Souls III** no longer crashes when you open its settings with High resolution (Retina) on.
 
-Previous release, [1.1.5](docs/RELEASE-1.1.5-EN.md): automatic [cnc-ddraw](https://github.com/FunkyFr3sh/cnc-ddraw) (MIT) for older 32-bit DirectDraw games (Might and Magic VII runs, with profiles for VI and VIII), faster 32-bit HyperBridge code paths, Ubisoft Connect hang fixes, and early GPU-query submission in Direct3D 9, which raised a busy Gothic 3 town scene from **51.2 to 66.5 FPS** on an M1 Pro.
+**In development:** Heroes of Might and Magic III Remake (Ubisoft Connect, DirectX 12) already starts and runs in our development build. Graphics flickering is still being fixed, so it is not part of 1.1.7 yet.
+
+Earlier, [1.1.5](docs/RELEASE-1.1.5-EN.md): automatic [cnc-ddraw](https://github.com/FunkyFr3sh/cnc-ddraw) (MIT) for older 32-bit DirectDraw games (Might and Magic VII runs, with profiles for VI and VIII), faster 32-bit HyperBridge code paths, Ubisoft Connect hang fixes, and early GPU-query submission in Direct3D 9, which raised a busy Gothic 3 town scene from **51.2 to 66.5 FPS** on an M1 Pro.
+
+### 1.1.7: recorded performance
+
+Maintainer runs, December 7, MacBook Pro M1 Pro, macOS 27.0; Metal HUD; the 64-bit translator of build 129 in a signed test app:
+
+| Game | Result | Conditions |
+|---|---|---|
+| Dark Souls III | **32 to 37 FPS** at 3024 × 1964 (15 to 20 on 1.1.6) | New code cache; the GPU is now the limit. Closing the game can take minutes. |
+| Elden Ring | Second launch took **99.6%** of the translated code from the new code cache | The first launch discarded the cache built by 1.1.6; the game quit normally. |
 
 ### 1.1.6: recorded performance
 
@@ -99,7 +110,7 @@ A separate [1.0.6-indiana experimental preview](https://github.com/MacRunnerApp/
 | **Dome Keeper** | Godot | OpenGL → Metal (Apple driver) | **Working** | Not measured |
 | **WRATH: Aeon of Ruin** | DarkPlaces (Quake-derived) | OpenGL → Metal (Apple driver) | **Working** | Not measured |
 | **Elden Ring** | FromSoftware in-house engine | DXMT-based DirectX 12 → Metal | **Working on 1.1.6**, with HDR and a code cache | **30–41** at 3024×1964 (1.1.6, GPU-limited); **about 40** with an external display, **60** (game cap) on the built-in display (1.1.5); **44.81** mean at 1920×1200 High (1.1.0) |
-| **Dark Souls III** | FromSoftware in-house engine | DXMT → Metal (Direct3D 11) | **Working on 1.1.6**, not fully optimized; closing can take minutes | **15–20** at 3024×1964 (CPU-limited) |
+| **Dark Souls III** | FromSoftware in-house engine | DXMT → Metal (Direct3D 11) | **Working on 1.1.7**, with a code cache; closing can take minutes | **32–37** at 3024×1964 (1.1.7 translator, GPU-limited); **15–20** on 1.1.6 |
 | **Indiana Jones and the Great Circle** | MachineGames Motor (id Tech-based) | Vulkan → MoltenVK → Metal | **Experimental preview ([1.0.6-indiana](https://github.com/MacRunnerApp/macrunner-app/releases/tag/v1.0.6-indiana)): played in a level** | **about 10–12** at minimum settings |
 
 **OpenGL → Metal** means the game uses OpenGL through Wine and Apple's Metal-backed OpenGL driver on the test Mac. This is a separate path from DXMT and D3DMetal. [How to read the graphics paths →](TESTED_GAMES.md#reading-the-graphics-paths)
@@ -149,7 +160,7 @@ These credits recognise people, development tools and upstream projects. GitHub'
 | Milestone | What it means |
 | --- | --- |
 | **HyperBridge engine in 1.0.9** | FEX-Emu `fd141ed6d` with MacRunner's patch series: 87 patches for the 64-bit translator, public in the [HyperBridge repository](https://github.com/t0b1kent/hyperbridge) and shipped in the release's source archive. This build was compiled on our own Mac; rebuilding it from the public repositories on a clean cloud machine is in progress (for 1.0.8 both translator modules had been rebuilt there and matched byte for byte). The loop comparison on the HyperBridge page is measured on this package. |
-| **Native Mac app** | Release 1.1.6, build 128 (December 7): signed with Developer ID, notarized by Apple, with in-app updates and optional Steam integration. [Release notes](docs/RELEASE-1.1.6-EN.md). |
+| **Native Mac app** | Release 1.1.7, build 129 (December 8): signed with Developer ID, notarized by Apple, with in-app updates, optional Steam integration, total playtime and custom game artwork. [Release notes](docs/RELEASE-1.1.7-EN.md). |
 | **Compatibility fixes since 1.0.3** | 1.0.4 fixes a Wine-server mapping failure; 1.0.5 exposes crypto CPU features and fixes L3 reporting and executable loading; 1.0.6 updates exception handling, the x18 transition path and Hedon's graphics profile; 1.0.7 adds notarization, the 32-bit runtime and .NET 6 startup; 1.0.8 enables hardware memory ordering and faster startup defaults, fixes sound in two titles and lets the app start 32-bit programs; 1.0.9 makes integer division and scalar SSE arithmetic faster in the 64-bit translator and unaligned `lock` operations exact. [Release details →](RELEASE_STATUS.md) |
 | **Automated application checks** | Launch status, installation, localization, packaging and update coordination are covered by passing checks. |
 | **45,998 shaders** | The separate DirectX 12 development path passes native loading and parsing/reflection checks for this shader corpus. |

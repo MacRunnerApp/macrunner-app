@@ -1,10 +1,20 @@
 # Tested games & engines
 
-**Last updated: December 7, 2026**
+**Last updated: December 8, 2026**
 
 This page records what has actually been observed while developing MacRunner. A title in the library or launch-profile catalog is not automatically a tested game. Results apply to the configurations used for those sessions.
 
-## Current release · 1.1.6 · maintainer checks, December 7
+## Current release · 1.1.7 · maintainer checks, December 7
+
+Test Mac: MacBook Pro, Apple M1 Pro, macOS 27. Runs used the 64-bit translator of build 129 in a signed test app.
+
+| Game | Result | Notes |
+| --- | --- | --- |
+| Dark Souls III | **32 to 37 FPS** at 3024 × 1964 with the new code cache (15 to 20 on 1.1.6) | The GPU is now the limit. The game crashes when you quit it, so closing can take minutes. In our tests on 1.1.6 it also closed during startup in 9 of 110 starts. |
+| Elden Ring | First launch discarded the 1.1.6 code cache; the second launch took 99.6% of the translated code from the new cache and quit normally | Frame rate was not re-measured; the graphics libraries are byte-identical to 1.1.6. |
+| Steam integration | Fixes for games started from Steam | Checked by automated tests only, not yet with the real Steam client on build 129. |
+
+## Previous release · 1.1.6 · maintainer checks, December 7
 
 Test Mac: MacBook Pro, Apple M1 Pro, macOS 27.
 
