@@ -2,7 +2,7 @@
 
 ## Current · MacRunner 1.1.7 · build 129
 
-[MacRunner](https://github.com/MacRunnerApp/macrunner-app/releases/tag/v1.1.7) · [Release notes](docs/RELEASE-1.1.7-EN.md).
+[MacRunner](https://github.com/MacRunnerApp/macrunner-app/releases/tag/v1.1.7) · [Release notes](docs/RELEASE-1.1.7-EN.md) · [Source code and written offer](SOURCE_CODE.md).
 
 Fixes Windows-only games started from Steam, which closed right after launch ([#8](https://github.com/MacRunnerApp/macrunner-app/issues/8)), and gives them High resolution (Retina) by the same rules as the MacRunner library; total playtime ([#5](https://github.com/MacRunnerApp/macrunner-app/issues/5)) and your own cover, banner and logo ([#6](https://github.com/MacRunnerApp/macrunner-app/issues/6)); a code cache for Dark Souls III (32 to 37 FPS instead of 15 to 20 at 3024 × 1964 in the maintainer's tests); a code cache fix in the 64-bit translator; complete translations in all 12 languages. The Steam fixes were checked by automated tests only. Wine, DXMT and the graphics libraries are byte-identical to 1.1.6.
 
@@ -10,7 +10,7 @@ Fixes Windows-only games started from Steam, which closed right after launch ([#
 
 ## Historical · MacRunner 1.1.6 · build 128
 
-[MacRunner](https://github.com/MacRunnerApp/macrunner-app/releases/tag/v1.1.6) · [Release notes and how to use](docs/RELEASE-1.1.6-EN.md). Source code for 1.1.6 is being published under the tag `v1.1.6`; this section will link to it.
+[MacRunner](https://github.com/MacRunnerApp/macrunner-app/releases/tag/v1.1.6) · [Release notes and how to use](docs/RELEASE-1.1.6-EN.md). Source code for the GPL and LGPL components: [written offer](SOURCE_CODE.md).
 
 Optional Steam integration for Windows-only Steam games; Elden Ring HDR, a code cache that cut world stalls per session from 21 to 8 in our warm-cache test, and crash fixes; a fix for the Dark Souls III settings crash with High resolution (Retina) on. Build 128 replaces build 126, which was available for about an hour on December 7 without the 1.1.5 translator optimizations.
 

@@ -51,4 +51,4 @@ How to add games and how to set up Steam integration: [MacRunner 1.1.6 release n
 
 ## Licenses
 
-MacRunner includes third-party components under their own licenses, among them Wine and DXMT (LGPL-2.1) and FEX-Emu (MIT). Their license texts ship inside the app. [Credits and component provenance](https://github.com/MacRunnerApp/macrunner-app/blob/main/CREDITS.md).
+MacRunner includes third-party components under their own licenses, among them Wine and DXMT (LGPL-2.1) and FEX-Emu (MIT). Their license texts ship inside the app. We provide the source code of the GPL and LGPL components on request: [written offer](../SOURCE_CODE.md). [Credits and component provenance](../CREDITS.md).

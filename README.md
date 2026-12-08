@@ -22,7 +22,7 @@
 
 MacRunner is built around a simple idea: **choose an app or game, add it to your library, and launch it from one familiar Mac interface.** The application brings together the runtime, graphics components, settings, and diagnostics needed to make that experience possible.
 
-**HyperBridge is MacRunner's CPU engine:** an **x86-64 / x86 → ARM64 engine for Windows software on Apple Silicon**, built on [FEX-Emu](https://github.com/FEX-Emu/FEX) with MacRunner's own patch series. Its source is public under MIT at [t0b1kent/hyperbridge](https://github.com/t0b1kent/hyperbridge). Wine provides Windows API compatibility, and Metal handles graphics through the relevant translation components. [Explore the engine, its current scope and roadmap →](HYPERBRIDGE.md)
+**HyperBridge is MacRunner's CPU engine:** an **x86-64 / x86 → ARM64 engine for Windows software on Apple Silicon**, built on [FEX-Emu](https://github.com/FEX-Emu/FEX) with MacRunner's own patch series. It is licensed under MIT; source for the versions up to the one in MacRunner 1.1.5 is published at [t0b1kent/hyperbridge](https://github.com/t0b1kent/hyperbridge). Wine provides Windows API compatibility, and Metal handles graphics through the relevant translation components. [Explore the engine, its current scope and roadmap →](HYPERBRIDGE.md)
 
 **Current release: [MacRunner 1.1.7](https://github.com/MacRunnerApp/macrunner-app/releases/tag/v1.1.7), build 129, December 8, 2026.** Apple Silicon, macOS 26.5 or later. Signed with Developer ID and notarized by Apple. [Release notes and known issues](docs/RELEASE-1.1.7-EN.md).
 
@@ -197,7 +197,7 @@ HyperBridge handles **CPU translation**; Wine and the graphics components perfor
 
 MacRunner is intended for **Macs with Apple Silicon**. MacRunner 1.0.9 declares **macOS 26.5** as its minimum; our checks ran on **macOS 27.0**, and a broader macOS range has not been validated. The app is notarized, so it opens on Macs with standard security settings.
 
-**HyperBridge's source is public under MIT** at [t0b1kent/hyperbridge](https://github.com/t0b1kent/hyperbridge). This repository contains the project presentation, [engine license information](HYPERBRIDGE_LICENSE.md), progress reports and the app's [releases](https://github.com/MacRunnerApp/macrunner-app/releases); the application source is not published here. MacRunner 1.0.9 is a development preview: Developer ID-signed and notarized, automatic updates off.
+**HyperBridge is licensed under MIT.** Source for the versions up to the one in MacRunner 1.1.5 is published at [t0b1kent/hyperbridge](https://github.com/t0b1kent/hyperbridge); later builds ship in binary form. This repository contains the project presentation, [engine license information](HYPERBRIDGE_LICENSE.md), progress reports and the app's [releases](https://github.com/MacRunnerApp/macrunner-app/releases); the application source is not published here. MacRunner 1.0.9 is a development preview: Developer ID-signed and notarized, automatic updates off. Source code of the GPL and LGPL components in MacRunner, such as Wine and DXMT, is available on request: [written offer](SOURCE_CODE.md).
 
 Next: engine speed (calls and returns, ordinary arithmetic, a persistent translation cache), shorter startup, then title-by-title work and real update delivery. [HyperBridge →](https://github.com/t0b1kent/hyperbridge) · [App release status →](RELEASE_STATUS.md)
 

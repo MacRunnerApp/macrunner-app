@@ -1,10 +1,10 @@
 # HyperBridge license
 
-**License: MIT. Source: [t0b1kent/hyperbridge](https://github.com/t0b1kent/hyperbridge).**
+**License: MIT. Published source: [t0b1kent/hyperbridge](https://github.com/t0b1kent/hyperbridge), up to the version in MacRunner 1.1.5.**
 
 The license below applies to original HyperBridge code owned by **t0b1kent**, including MacRunner's modifications to FEX-Emu. HyperBridge's engine is **[FEX-Emu](https://github.com/FEX-Emu/FEX)** with those modifications; FEX-Emu code stays under its own MIT license (Copyright (c) 2019 Ryan Houdek and FEX contributors). The license below does not relicense FEX-Emu, Wine, SoftFloat-derived code, Cephes, other third-party components, or material carrying its own license or copyright notice. Those components retain their respective terms and notices. See [credits and component provenance](CREDITS.md).
 
-The source repository is public, and every [engine release](https://github.com/t0b1kent/hyperbridge/releases) carries the license texts of the components linked into its binaries.
+Source code is published for the HyperBridge versions up to the one in MacRunner 1.1.5 (tag [`v1.1.5`](https://github.com/t0b1kent/hyperbridge/tree/v1.1.5)). HyperBridge builds in MacRunner 1.1.6 and later are distributed in binary form under the license below. The license texts of the components linked into the binaries ship inside the app.
 
 ## MIT License
 

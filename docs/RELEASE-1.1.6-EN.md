@@ -65,4 +65,4 @@ December 7, 2026 · Apple Silicon · macOS 26.5 or later · signed and notarized
 
 ## Source code
 
-Source code for this release is being published under the tag `v1.1.6` in [macrunner-app](https://github.com/MacRunnerApp/macrunner-app), [hyperbridge](https://github.com/t0b1kent/hyperbridge) (based on FEX-Emu), [dxmt](https://github.com/t0b1kent/dxmt) and [macrunner-wine](https://github.com/t0b1kent/macrunner-wine). This section will be updated with direct links.
+Wine, DXMT and the other GPL and LGPL components: we provide their source code on request, see the [written offer](../SOURCE_CODE.md). HyperBridge builds after MacRunner 1.1.5 ship in binary form.
