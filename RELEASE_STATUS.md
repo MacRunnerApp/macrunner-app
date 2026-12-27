@@ -1,6 +1,12 @@
 # Release status
 
-## Current · MacRunner 1.1.7 · build 129
+## Current · MacRunner 1.1.8 · build 130
+
+[MacRunner](https://github.com/MacRunnerApp/macrunner-app/releases/tag/v1.1.8) · [Release notes](docs/RELEASE-1.1.8-EN.md) · [Source code and written offer](SOURCE_CODE.md).
+
+Dark Souls III reached approximately 50–60 FPS on an M1 Pro in tested scenes during development. Improved 64-bit CPU translation and graphics processing, fixed Steam games getting stuck on “Launching”, added support for the new Steam app cache format and a game preparation window. Steam Play and a normal exit were verified with build 130 on a real client; 12 automated engine and launch tests passed. Signed and notarized by Apple.
+
+## Previous · MacRunner 1.1.7 · build 129
 
 [MacRunner](https://github.com/MacRunnerApp/macrunner-app/releases/tag/v1.1.7) · [Release notes](docs/RELEASE-1.1.7-EN.md) · [Source code and written offer](SOURCE_CODE.md).
 

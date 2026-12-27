@@ -1,10 +1,21 @@
 # Tested games & engines
 
-**Last updated: December 8, 2026**
+**Last updated: December 28, 2026**
 
 This page records what has actually been observed while developing MacRunner. A title in the library or launch-profile catalog is not automatically a tested game. Results apply to the configurations used for those sessions.
 
-## Current release · 1.1.7 · maintainer checks, December 7
+## Current release · 1.1.8 · December 28
+
+Test Mac: MacBook Pro, Apple M1 Pro. Scene-specific game results from development builds leading to 1.1.8, not a whole-game performance guarantee.
+
+| Game | Result | Notes |
+| --- | --- | --- |
+| Dark Souls III | **50–54 FPS** in the forest; **59–60 FPS** in the starting area | Development tests, performance varies with scene and settings. |
+| Steam integration | Launched a Windows-only game by clicking Play in the real Steam client; game opened and exited normally (exit code 0) | Build 130; game preparation window waited for the actual game window. |
+
+12 automated engine and launch tests passed. [Release notes](docs/RELEASE-1.1.8-EN.md).
+
+## Previous release · 1.1.7 · maintainer checks, December 7
 
 Test Mac: MacBook Pro, Apple M1 Pro, macOS 27. Runs used the 64-bit translator of build 129 in a signed test app.
 
