@@ -26,7 +26,7 @@ MacRunner is built around a simple idea: **choose an app or game, add it to your
 
 **Current release: [MacRunner 1.1.8](https://github.com/MacRunnerApp/macrunner-app/releases/tag/v1.1.8), build 130, December 28, 2026.** Apple Silicon, macOS 26.5 or later. Signed with Developer ID and notarized by Apple. [Release notes and known issues](docs/RELEASE-1.1.8-EN.md).
 
-MacRunner 1.1.8 improves 64-bit CPU translation and graphics processing, fixes Windows-only Steam games getting stuck on “Launching”, supports the new Steam app cache format, and adds a game preparation window. **Dark Souls III reached approximately 50–60 FPS** on an M1 Pro in tested scenes during development. Steam Play was verified with build 130 on a real client.
+MacRunner 1.1.8 improves 64-bit CPU translation and graphics processing, fixes Windows-only Steam games getting stuck on “Launching”, supports the new Steam app cache format, and adds a game preparation window. **Dark Souls III reached approximately 50–60 FPS** on an M1 Pro in tested scenes during development. Steam Play was verified with build 130 on a real client. [Watch the new Dark Souls III gameplay test (M1 Pro, max settings) →](https://youtu.be/q4S_-s4Hp0E)
 
 Previous release, [1.1.7](docs/RELEASE-1.1.7-EN.md), fixes Windows-only games started from **Steam**, which closed right after launch, and gives them High resolution (Retina) by the same rules as the MacRunner library. The library now shows **total playtime** for each game and lets you choose **your own cover, banner and logo**. **Dark Souls III** gets a code cache: in the maintainer's tests it ran at **32 to 37 FPS** at 3024 × 1964 instead of 15 to 20. A code cache error in the 64-bit translator is fixed, and the interface is fully translated again in all 12 languages.
 
@@ -106,23 +106,23 @@ A separate [1.0.6-indiana experimental preview](https://github.com/MacRunnerApp/
 
 **On 1.1.6 (December 7), the maintainer played Elden Ring and Dark Souls III.** **On 1.1.5 (November 26), the owner checked Gothic 3, Might and Magic VII and Hollow Knight; Elden Ring was measured on the same 64-bit engine.** Heroes of Might and Magic III Remake starts only in a development build so far. The remaining rows come from earlier builds, 1.0.3–1.0.8. **On the final 1.0.8 build (October 5), Hollow Knight, ABZU, Divinity: Original Sin — Enhanced Edition, Stardew Valley and Heroes of Might and Magic III reached their main menus in unattended checks.** Hollow Knight's gameplay and FPS results below remain the September 29 checks on 1.0.3; gameplay was not re-verified for 1.0.8. 1.0.9 (October 7) changes only the CPU translator and was accepted on test stands; games were not replayed on it. The other rows are earlier runtime results that establish MacRunner's development baseline. The game engine is the technology the game itself was built with; the graphics column shows the path used during each check. [Exact test configurations →](TESTED_GAMES.md)
 
-| Game | Game engine | Graphics path | Recorded result | FPS |
-| --- | --- | --- | --- | --- |
-| **Gothic 3** | Genome (Piranha Bytes) | Direct3D 9 → HyperBridge DX9 → Metal | **Working on 1.1.5** | **66.5** mean in a busy town with combat (51.2 without early GPU-query submission) |
-| **Might and Magic VII** | In-house, 16-bit DirectDraw | DirectDraw → cnc-ddraw → OpenGL → Metal (Apple driver) | **Working on 1.1.5** | Not measured |
-| **Heroes of Might and Magic III Remake** | Not recorded | DXMT-based DirectX 12 → Metal | **Starts in a development build**; graphics flicker, not in 1.1.5 | Not measured |
-| **Hollow Knight** | Unity | DXMT → Metal | **Working**; 1.1.5 acceptance run (43 s) | **118.66** mean at 3024×1964 (1.1.0, November 4); **107–117** at a 120 Hz limit (1.0.3) |
-| **Divinity: Original Sin — Enhanced Edition** | Divinity Engine | DXMT → Metal | **Working** | **100** |
-| **Factorio** | Custom engine (Wube) | DXMT → Metal | **Working** | Not measured |
-| **Vampire Survivors** | Unity (IL2CPP) | DXMT → Metal | **Working** | Not measured |
-| **Hedon Bloodrite** | GZDoom | OpenGL → Metal (Apple driver) | **Working** | Not measured |
-| **DOOM 64** | KEX (PC re-release) | OpenGL → Metal (Apple driver) | **Working** | Not measured |
-| **Ion Fury** | Build / EDuke32 | Software rendering | **Working** | Not measured |
-| **Dome Keeper** | Godot | OpenGL → Metal (Apple driver) | **Working** | Not measured |
-| **WRATH: Aeon of Ruin** | DarkPlaces (Quake-derived) | OpenGL → Metal (Apple driver) | **Working** | Not measured |
-| **Elden Ring** | FromSoftware in-house engine | DXMT-based DirectX 12 → Metal | **Working on 1.1.6**, with HDR and a code cache | **30–41** at 3024×1964 (1.1.6, GPU-limited); **about 40** with an external display, **60** (game cap) on the built-in display (1.1.5); **44.81** mean at 1920×1200 High (1.1.0) |
-| **Dark Souls III** | FromSoftware in-house engine | DXMT → Metal (Direct3D 11) | Working in development tests for 1.1.8; earlier release verified on 1.1.7 | **50–60** in tested scenes leading to 1.1.8; **32–37** at 3024×1964 on 1.1.7; **15–20** on 1.1.6 |
-| **Indiana Jones and the Great Circle** | MachineGames Motor (id Tech-based) | Vulkan → MoltenVK → Metal | **Experimental preview ([1.0.6-indiana](https://github.com/MacRunnerApp/macrunner-app/releases/tag/v1.0.6-indiana)): played in a level** | **about 10–12** at minimum settings |
+| Game | Game engine | Graphics path | Recorded result | FPS | Gameplay video |
+| --- | --- | --- | --- | --- | --- |
+| **Gothic 3** | Genome (Piranha Bytes) | Direct3D 9 → HyperBridge DX9 → Metal | **Working on 1.1.5** | **66.5** mean in a busy town with combat (51.2 without early GPU-query submission) | [Gameplay / comparison](https://youtu.be/zvbrCFuWwGU) |
+| **Might and Magic VII** | In-house, 16-bit DirectDraw | DirectDraw → cnc-ddraw → OpenGL → Metal (Apple driver) | **Working on 1.1.5** | Not measured | — |
+| **Heroes of Might and Magic III Remake** | Not recorded | DXMT-based DirectX 12 → Metal | **Starts in a development build**; graphics flicker, not in 1.1.5 | Not measured | — |
+| **Hollow Knight** | Unity | DXMT → Metal | **Working**; 1.1.5 acceptance run (43 s) | **118.66** mean at 3024×1964 (1.1.0, November 4); **107–117** at a 120 Hz limit (1.0.3) | — |
+| **Divinity: Original Sin — Enhanced Edition** | Divinity Engine | DXMT → Metal | **Working** | **100** | — |
+| **Factorio** | Custom engine (Wube) | DXMT → Metal | **Working** | Not measured | — |
+| **Vampire Survivors** | Unity (IL2CPP) | DXMT → Metal | **Working** | Not measured | — |
+| **Hedon Bloodrite** | GZDoom | OpenGL → Metal (Apple driver) | **Working** | Not measured | — |
+| **DOOM 64** | KEX (PC re-release) | OpenGL → Metal (Apple driver) | **Working** | Not measured | — |
+| **Ion Fury** | Build / EDuke32 | Software rendering | **Working** | Not measured | — |
+| **Dome Keeper** | Godot | OpenGL → Metal (Apple driver) | **Working** | Not measured | — |
+| **WRATH: Aeon of Ruin** | DarkPlaces (Quake-derived) | OpenGL → Metal (Apple driver) | **Working** | Not measured | — |
+| **Elden Ring** | FromSoftware in-house engine | DXMT-based DirectX 12 → Metal | **Working on 1.1.6**, with HDR and a code cache | **30–41** at 3024×1964 (1.1.6, GPU-limited); **about 40** with an external display, **60** (game cap) on the built-in display (1.1.5); **44.81** mean at 1920×1200 High (1.1.0) | [Earlier gameplay (1.1)](https://youtu.be/jsZmXRHxcSY) |
+| **Dark Souls III** | FromSoftware in-house engine | DXMT → Metal (Direct3D 11) | Working in development tests for 1.1.8; earlier release verified on 1.1.7 | **50–60** in tested scenes leading to 1.1.8; **32–37** at 3024×1964 on 1.1.7; **15–20** on 1.1.6 | [1.1.8 gameplay](https://youtu.be/q4S_-s4Hp0E) |
+| **Indiana Jones and the Great Circle** | MachineGames Motor (id Tech-based) | Vulkan → MoltenVK → Metal | **Experimental preview ([1.0.6-indiana](https://github.com/MacRunnerApp/macrunner-app/releases/tag/v1.0.6-indiana)): played in a level** | **about 10–12** at minimum settings | [Experimental preview](https://youtu.be/ZiSB1zQ-kuo) |
 
 **OpenGL → Metal** means the game uses OpenGL through Wine and Apple's Metal-backed OpenGL driver on the test Mac. This is a separate path from DXMT and D3DMetal. [How to read the graphics paths →](TESTED_GAMES.md#reading-the-graphics-paths)
 
