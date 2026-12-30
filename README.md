@@ -42,7 +42,7 @@ MacBook Pro M1 Pro, development tests leading to build 130 (scene-specific resul
 
 | Game | Result | Conditions |
 |---|---|---|
-| Dark Souls III | **50–54 FPS** in the forest; **59–60 FPS** in the starting area | Development builds leading to 1.1.8; results vary with scene and settings. |
+| Dark Souls III | **50–54 FPS** in the forest; **59–60 FPS** in the starting area | M1 Pro, development builds leading to 1.1.8. Previous freezes and stutters were no longer observed in the tested areas. Results vary by scene and settings. |
 | Steam integration | Game launched via Steam Play and exited normally (exit 0) | Build 130, real Steam client; preparation window detected the actual game window. |
 
 ### 1.1.7: recorded performance
@@ -104,7 +104,9 @@ A separate [1.0.6-indiana experimental preview](https://github.com/MacRunnerApp/
 
 **Test Mac:** MacBook Pro · **Apple M1 Pro** (8-core CPU / 14-core GPU) · **32 GB unified memory** · **macOS 27.0**. [Full machine details below.](#development-mac)
 
-**On 1.1.6 (December 7), the maintainer played Elden Ring and Dark Souls III.** **On 1.1.5 (November 26), the owner checked Gothic 3, Might and Magic VII and Hollow Knight; Elden Ring was measured on the same 64-bit engine.** Heroes of Might and Magic III Remake starts only in a development build so far. The remaining rows come from earlier builds, 1.0.3–1.0.8. **On the final 1.0.8 build (October 5), Hollow Knight, ABZU, Divinity: Original Sin — Enhanced Edition, Stardew Valley and Heroes of Might and Magic III reached their main menus in unattended checks.** Hollow Knight's gameplay and FPS results below remain the September 29 checks on 1.0.3; gameplay was not re-verified for 1.0.8. 1.0.9 (October 7) changes only the CPU translator and was accepted on test stands; games were not replayed on it. The other rows are earlier runtime results that establish MacRunner's development baseline. The game engine is the technology the game itself was built with; the graphics column shows the path used during each check. [Exact test configurations →](TESTED_GAMES.md)
+**Latest release: [MacRunner 1.1.8](https://github.com/MacRunnerApp/macrunner-app/releases/tag/v1.1.8), build 130 (December 28).** Dark Souls III reached **50–54 FPS in the forest and 59–60 FPS in the starting area** on the M1 Pro during development for this release. The freezes and stutters seen in previous builds were no longer observed in those tested areas. Build 130 also passed a real Steam Play launch and normal exit, and 12 automated engine and launch tests. [Dark Souls III gameplay at maximum graphics settings](https://youtu.be/q4S_-s4Hp0E) · [Release notes](docs/RELEASE-1.1.8-EN.md).
+
+**Historical results:** the Elden Ring performance figures are from 1.1.6 and earlier builds; Gothic 3, Might and Magic VII and Hollow Knight were checked on the 1.1.5 engine. The other rows retain their original test configurations. The final 1.0.8 build reached the main menus of Hollow Knight, ABZU, Divinity: Original Sin — Enhanced Edition, Stardew Valley and Heroes of Might and Magic III in unattended checks; 1.0.9 was accepted on test stands, without replaying games. Heroes of Might and Magic III Remake is still development-only. These observations are not a claim that every title has been retested on 1.1.8. [Exact test configurations →](TESTED_GAMES.md)
 
 | Game | Game engine | Graphics path | Recorded result | FPS | Gameplay video |
 | --- | --- | --- | --- | --- | --- |
@@ -121,14 +123,14 @@ A separate [1.0.6-indiana experimental preview](https://github.com/MacRunnerApp/
 | **Dome Keeper** | Godot | OpenGL → Metal (Apple driver) | **Working** | Not measured | — |
 | **WRATH: Aeon of Ruin** | DarkPlaces (Quake-derived) | OpenGL → Metal (Apple driver) | **Working** | Not measured | — |
 | **Elden Ring** | FromSoftware in-house engine | DXMT-based DirectX 12 → Metal | **Working on 1.1.6**, with HDR and a code cache | **30–41** at 3024×1964 (1.1.6, GPU-limited); **about 40** with an external display, **60** (game cap) on the built-in display (1.1.5); **44.81** mean at 1920×1200 High (1.1.0) | [Earlier gameplay (1.1)](https://youtu.be/jsZmXRHxcSY) |
-| **Dark Souls III** | FromSoftware in-house engine | DXMT → Metal (Direct3D 11) | Working in development tests for 1.1.8; earlier release verified on 1.1.7 | **50–60** in tested scenes leading to 1.1.8; **32–37** at 3024×1964 on 1.1.7; **15–20** on 1.1.6 | [1.1.8 gameplay](https://youtu.be/q4S_-s4Hp0E) |
+| **Dark Souls III** | FromSoftware in-house engine | DXMT → Metal (Direct3D 11) | **Working in tests for 1.1.8**; previous freezes and stutters not observed in the tested areas | **50–54** (forest), **59–60** (starting area) on the 1.1.8 development builds; **32–37** at 3024×1964 on 1.1.7; **15–20** on 1.1.6 | [1.1.8 gameplay (maximum settings)](https://youtu.be/q4S_-s4Hp0E) |
 | **Indiana Jones and the Great Circle** | MachineGames Motor (id Tech-based) | Vulkan → MoltenVK → Metal | **Experimental preview ([1.0.6-indiana](https://github.com/MacRunnerApp/macrunner-app/releases/tag/v1.0.6-indiana)): played in a level** | **about 10–12** at minimum settings | [Experimental preview](https://youtu.be/ZiSB1zQ-kuo) |
 
 **OpenGL → Metal** means the game uses OpenGL through Wine and Apple's Metal-backed OpenGL driver on the test Mac. This is a separate path from DXMT and D3DMetal. [How to read the graphics paths →](TESTED_GAMES.md#reading-the-graphics-paths)
 
 **Working** means gameplay works in the tested configuration. **Indiana Jones and the Great Circle** is listed from the separate experimental 1.0.6-indiana preview (October 1, M1 Pro): launched from MacRunner and played in a level at about 10–12 FPS on minimum settings; ray tracing does not work, split frames and sky artifacts remain, and firing a weapon hung the GPU — [details and limits](TESTED_GAMES.md#indiana-jones--106-indiana-experimental-preview). Hollow Knight was checked on MacRunner 1.0.3 with HyperBridge engine 0015 on September 29; the other rows record checks of specific development configurations. **[Test dates, verified functions and remaining issues →](TESTED_GAMES.md)**
 
-**The 1.1.6 FPS values for Elden Ring and Dark Souls III** come from the maintainer's December 7 runs with the Metal HUD ([conditions above](#116-recorded-performance)). **The 1.1.5 FPS values for Gothic 3 and Elden Ring** come from the owner's November 26 runs with the Metal HUD log ([conditions above](#115-recorded-performance)). Hollow Knight's 1.0.3 FPS was measured on September 29, 2026 (1280×720, V-Sync on, King's Pass, Metal HUD log; [details](TESTED_GAMES.md#macrunner-103--hyperbridge-engine-0015)). **The remaining earlier FPS values are maintainer-reported gameplay observations on the test Mac**, reported on September 24, 2026; resolution, graphics settings, scene and sample duration have not yet been recorded for them. “Not measured” means a result is still pending, not zero FPS.
+**The 1.1.8 Dark Souls III FPS values** come from scene-specific M1 Pro development tests recorded for the December 28 release ([conditions above](#118-recorded-performance)). **The 1.1.6 FPS values for Elden Ring and Dark Souls III** come from the maintainer's December 7 runs with the Metal HUD ([conditions above](#116-recorded-performance)). **The 1.1.5 FPS values for Gothic 3 and Elden Ring** come from the owner's November 26 runs with the Metal HUD log ([conditions above](#115-recorded-performance)). Hollow Knight's 1.0.3 FPS was measured on September 29, 2026 (1280×720, V-Sync on, King's Pass, Metal HUD log; [details](TESTED_GAMES.md#macrunner-103--hyperbridge-engine-0015)). **The remaining earlier FPS values are maintainer-reported gameplay observations on the test Mac**, reported on September 24, 2026; resolution, graphics settings, scene and sample duration have not yet been recorded for them. “Not measured” means a result is still pending, not zero FPS.
 
 **Other dated observations, not gameplay-verified:** on 1.0.8 (October 5), ABZU, Stardew Valley and the 32-bit Heroes of Might and Magic III reach their main menus, and Heroes III's music plays. [What was and was not checked →](TESTED_GAMES.md#macrunner-108--october-5-checks)
 
@@ -179,9 +181,9 @@ These credits recognise people, development tools and upstream projects. GitHub'
 
 ### Current focus: game checks and graphics
 
-**Game checks on HyperBridge.** 1.0.9 (October 7) was accepted on test stands — recorded processor states, recorded game translations and 32-bit application probes — without replaying games. On the final 1.0.8 build (October 5), five titles reached their main menus in unattended checks; gameplay and FPS were not re-verified for either build. The earlier gameplay results retain their tested configurations. Startup, gameplay, saving and clean exit require title-specific checks. Engine performance work is tracked on the [HyperBridge page](https://github.com/t0b1kent/hyperbridge).
+**Game checks on HyperBridge.** MacRunner 1.1.8 (December 28, build 130) is the current release. Dark Souls III performance and stuttering improvements have been observed in the tested scenes, and a Windows-only game launched and exited normally from the real Steam client. Historical stand and game checks retain their original configurations. Startup, gameplay, saving and clean exit require title-specific checks. Engine performance work is tracked on the [HyperBridge page](https://github.com/t0b1kent/hyperbridge).
 
-**Elden Ring remains a graphics-development focus.** DirectX 12 gameplay was confirmed by the maintainer on the earlier development configuration. Graphics work has also reached shader-loading and targeted GPU-validation milestones. **Ray tracing is experimental, not released.** These results do not establish the same game's operation on the current HyperBridge bundle. [Read the scope of each milestone →](RELEASE_STATUS.md)
+**Next game focus: Monster Hunter Wilds.** Development is underway on Capcom's RE ENGINE; that work may also benefit Dragon's Dogma 2 and Devil May Cry 5, but each title needs its own validation. Indiana Jones and the Great Circle remains on hold. Elden Ring's earlier DirectX 12 gameplay and performance results retain their recorded scope; ray tracing remains experimental, not released. [Development update →](https://github.com/MacRunnerApp/macrunner-app/issues/1#issuecomment-8133746750)
 
 **Windows x64 remains the main focus; 32-bit is experimental.** Since 1.0.8 the app can start 32-bit programs: Heroes of Might and Magic III reaches its main menu with music. Gameplay and wider 32-bit compatibility are not established, and x87 floating-point code is still slow. Native Windows ARM64 application support requires separate Wine validation. [Host and Windows architectures →](HYPERBRIDGE.md#host-and-windows-architectures)
 
@@ -206,15 +208,15 @@ HyperBridge handles **CPU translation**; Wine and the graphics components perfor
 
 ## Availability
 
-MacRunner is intended for **Macs with Apple Silicon**. MacRunner 1.0.9 declares **macOS 26.5** as its minimum; our checks ran on **macOS 27.0**, and a broader macOS range has not been validated. The app is notarized, so it opens on Macs with standard security settings.
+MacRunner is intended for **Macs with Apple Silicon**. The current [MacRunner 1.1.8](https://github.com/MacRunnerApp/macrunner-app/releases/tag/v1.1.8) release (build 130) declares **macOS 26.5** as its minimum; our checks ran on **macOS 27.0**, and a broader macOS range has not been validated. The app is notarized, so it opens on Macs with standard security settings.
 
-**HyperBridge is licensed under MIT.** Source for the versions up to the one in MacRunner 1.1.5 is published at [t0b1kent/hyperbridge](https://github.com/t0b1kent/hyperbridge); later builds ship in binary form. This repository contains the project presentation, [engine license information](HYPERBRIDGE_LICENSE.md), progress reports and the app's [releases](https://github.com/MacRunnerApp/macrunner-app/releases); the application source is not published here. MacRunner 1.0.9 is a development preview: Developer ID-signed and notarized, automatic updates off. Source code of the GPL and LGPL components in MacRunner, such as Wine and DXMT, is available on request: [written offer](SOURCE_CODE.md).
+**HyperBridge is licensed under MIT.** Source for the versions up to the one in MacRunner 1.1.5 is published at [t0b1kent/hyperbridge](https://github.com/t0b1kent/hyperbridge); later builds ship in binary form. This repository contains the project presentation, [engine license information](HYPERBRIDGE_LICENSE.md), progress reports and the app's [releases](https://github.com/MacRunnerApp/macrunner-app/releases); the application source is not published here. MacRunner 1.1.8 is Developer ID-signed and notarized by Apple. Source code of the GPL and LGPL components in MacRunner, such as Wine and DXMT, is available on request: [written offer](SOURCE_CODE.md).
 
 Next: engine speed (calls and returns, ordinary arithmetic, a persistent translation cache), shorter startup, then title-by-title work and real update delivery. [HyperBridge →](https://github.com/t0b1kent/hyperbridge) · [App release status →](RELEASE_STATUS.md)
 
 ## Help choose what's next
 
-Help choose which **games and apps to validate and optimize on HyperBridge next**: add a 👍 reaction to an existing title, or suggest one title per comment. Elden Ring remains a graphics-development priority.
+Help choose which **games and apps to validate and optimize on HyperBridge next**: add a 👍 reaction to an existing title, or suggest one title per comment. Monster Hunter Wilds is the next development priority.
 
 **[Vote or suggest a title →](https://github.com/MacRunnerApp/macrunner-app/issues/1)**
 
@@ -243,4 +245,4 @@ We want the people and projects behind this work to be visible. [Meet the founda
 
 ---
 
-<p align="center"><sub>HyperBridge engine (FEX-Emu based, MIT) · MacRunner 1.1.0 development preview · Updated November 5, 2026</sub></p>
+<p align="center"><sub>HyperBridge engine (FEX-Emu based, MIT) · MacRunner 1.1.8, build 130 · Updated December 30, 2026</sub></p>
